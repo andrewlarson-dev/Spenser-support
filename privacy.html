@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spenser — Privacy Policy</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --mint:      #2AD4A8;
+      --deep-mint: #1FAF8B;
+      --text:      #1C1C1E;
+      --secondary: #6C6C70;
+      --border:    #E5E5EA;
+      --bg:        #FFFFFF;
+      --bg-subtle: #F2F2F7;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+    }
+
+    body {
+      font-family: var(--font);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--mint);
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .nav-brand {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      min-width: 0;
+    }
+    .nav-brand img { height: 32px; width: auto; flex-shrink: 0; }
+    .nav-brand span {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--mint);
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+    }
+    .nav-links { display: flex; flex-shrink: 0; gap: 20px; list-style: none; }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--secondary);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--mint); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(160deg, #e8faf5 0%, #ffffff 60%);
+      padding: 56px 24px 48px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .hero h1 span { color: var(--mint); }
+    .hero p {
+      margin-top: 10px;
+      font-size: 15px;
+      color: var(--secondary);
+    }
+
+    /* ── LAYOUT ── */
+    .wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+
+    /* ── TOC ── */
+    .toc {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--mint);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 48px;
+    }
+    .toc p {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--secondary);
+      margin-bottom: 10px;
+    }
+    .toc ol {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .toc li a {
+      font-size: 14px;
+      color: var(--mint);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .toc li a:hover { text-decoration: underline; }
+
+    /* ── SECTIONS ── */
+    .policy-section {
+      margin-bottom: 48px;
+      scroll-margin-top: 80px;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      margin-bottom: 16px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--mint);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    p { margin-bottom: 14px; font-size: 16px; }
+    p:last-child { margin-bottom: 0; }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    li { font-size: 16px; }
+
+    a { color: var(--mint); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    strong { font-weight: 600; }
+
+    .callout {
+      background: #e8faf5;
+      border: 1px solid #b2ecd8;
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 15px;
+      margin-bottom: 14px;
+      color: #0d5c42;
+    }
+
+    hr { border: none; border-top: 1px solid var(--border); margin: 48px 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+    }
+    footer p { font-size: 13px; color: var(--secondary); }
+    footer a { color: var(--mint); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-brand" href="support.html">
+        <img src="logo.png" alt="Spenser logo" />
+        <span>Spenser</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="support.html">Support</a></li>
+        <li><a href="privacy.html" class="active">Privacy</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>Privacy <span>Policy</span></h1>
+    <p>Effective date: March 1, 2026 &nbsp;·&nbsp; Last updated: March 1, 2026</p>
+  </div>
+
+  <div class="wrapper">
+
+    <div class="toc">
+      <p>Contents</p>
+      <ol>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#data-collected">Data We Collect</a></li>
+        <li><a href="#camera">Camera Access</a></li>
+        <li><a href="#calendar">Calendar Access</a></li>
+        <li><a href="#ai">AI Categorization &amp; Third-Party Services</a></li>
+        <li><a href="#local-storage">Local Storage</a></li>
+        <li><a href="#api-key">Your API Key</a></li>
+        <li><a href="#no-tracking">No Analytics or Advertising</a></li>
+        <li><a href="#retention">Data Retention</a></li>
+        <li><a href="#children">Children's Privacy</a></li>
+        <li><a href="#changes">Changes to This Policy</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </div>
+
+    <!-- 1 -->
+    <div class="policy-section" id="overview">
+      <h2><span class="num">1</span> Overview</h2>
+      <div class="callout">
+        <strong>Short version:</strong> Spenser stores all your data locally on your device. We have no servers, no user accounts, and no access to your data. The only time any information leaves your device is when you use the optional AI categorization feature.
+      </div>
+      <p>Spenser ("the App") is an iOS expense reporting application developed by Andrew Larson. This Privacy Policy explains how the App handles your information. We are committed to protecting your privacy and being transparent about the limited data flows that occur when you use Spenser.</p>
+      <p>By using Spenser, you agree to the practices described in this policy.</p>
+    </div>
+
+    <!-- 2 -->
+    <div class="policy-section" id="data-collected">
+      <h2><span class="num">2</span> Data We Collect</h2>
+      <p>Spenser does <strong>not</strong> collect, store, or transmit any personal information to our own servers — because we have no servers. All data you enter is stored exclusively on your device.</p>
+      <p>The data you create within the App includes:</p>
+      <ul>
+        <li>Receipt photographs (stored locally as JPEG files)</li>
+        <li>Expense details (vendor, amount, date, category, notes)</li>
+        <li>Job codes and client/project labels you define</li>
+        <li>Expense reports you generate</li>
+        <li>Settings and preferences (stored locally)</li>
+      </ul>
+      <p>None of this data is uploaded to any server operated by us.</p>
+    </div>
+
+    <!-- 3 -->
+    <div class="policy-section" id="camera">
+      <h2><span class="num">3</span> Camera Access</h2>
+      <p>Spenser requests access to your device's camera so you can photograph receipts. Camera access is used <strong>only</strong> for this purpose.</p>
+      <ul>
+        <li>Receipt images are processed on-device using Apple's Vision framework (OCR) to extract text.</li>
+        <li>Images are saved as JPEG files in your app's private local storage directory.</li>
+        <li>Images are <strong>never</strong> transmitted to any server unless you explicitly export and share a report that includes them.</li>
+        <li>You can also choose photos from your library instead of using the camera.</li>
+      </ul>
+      <p>You can revoke camera permission at any time in iOS Settings → Spenser → Camera.</p>
+    </div>
+
+    <!-- 4 -->
+    <div class="policy-section" id="calendar">
+      <h2><span class="num">4</span> Calendar Access</h2>
+      <p>Spenser requests read-only access to your iOS Calendar via Apple's EventKit framework. This permission is entirely optional and can be declined without affecting core functionality.</p>
+      <p>Calendar access is used <strong>only</strong> to suggest job codes. When you capture a receipt, the App looks for calendar events within approximately two hours of the receipt's timestamp and matches event titles against keywords you've defined for each job code.</p>
+      <ul>
+        <li>Calendar data is read in real time on your device and is <strong>never stored</strong> by the App beyond the current session.</li>
+        <li>Calendar data is <strong>never transmitted</strong> to any external server or service.</li>
+        <li>No calendar events, titles, attendees, or notes are retained after the matching process completes.</li>
+      </ul>
+      <p>You can revoke calendar permission at any time in iOS Settings → Spenser → Calendars.</p>
+    </div>
+
+    <!-- 5 -->
+    <div class="policy-section" id="ai">
+      <h2><span class="num">5</span> AI Categorization &amp; Third-Party Services</h2>
+      <p>Spenser optionally integrates with <strong>OpenRouter</strong> (openrouter.ai), a third-party AI model routing service, to automatically suggest expense categories, vendor names, and amounts from receipt text.</p>
+      <p><strong>What is sent to OpenRouter:</strong></p>
+      <ul>
+        <li>The text extracted from a receipt photograph by on-device OCR (e.g., vendor name, line items, totals, dates as they appear on the receipt)</li>
+        <li>Your OpenRouter API key (transmitted securely over HTTPS to authenticate the request)</li>
+      </ul>
+      <p><strong>What is NOT sent:</strong></p>
+      <ul>
+        <li>Receipt photographs or images</li>
+        <li>Your name, Apple ID, or any identifying information about you as a user</li>
+        <li>Job codes, client names, or calendar data</li>
+        <li>Any previously saved expense history</li>
+      </ul>
+      <p>This feature is <strong>opt-in</strong>. It only activates if you enter an OpenRouter API key in Settings. If no API key is configured, no data is ever sent to OpenRouter.</p>
+      <p>OpenRouter's handling of data transmitted to their service is governed by their own privacy policy, available at <a href="https://openrouter.ai/privacy" target="_blank" rel="noopener">openrouter.ai/privacy</a>.</p>
+    </div>
+
+    <!-- 6 -->
+    <div class="policy-section" id="local-storage">
+      <h2><span class="num">6</span> Local Storage</h2>
+      <p>All expense records, receipt images, job codes, reports, and settings are stored locally on your device using Apple's SwiftData framework. This data is:</p>
+      <ul>
+        <li>Protected by your device's standard iOS data protection (encrypted at rest when your device is locked)</li>
+        <li>Included in iCloud Backup and local iTunes/Finder backups if you have those enabled on your device — this is controlled by iOS, not by Spenser</li>
+        <li>Never accessible to us or any third party</li>
+      </ul>
+      <p>Data never leaves your device unless you explicitly export a report (PDF or CSV) and share it via iOS's share sheet.</p>
+    </div>
+
+    <!-- 7 -->
+    <div class="policy-section" id="api-key">
+      <h2><span class="num">7</span> Your API Key</h2>
+      <p>If you configure an OpenRouter API key, it is stored exclusively in the iOS Keychain on your device — Apple's secure credential storage system. It is <strong>never</strong> stored in plain text, in UserDefaults, or in any location accessible outside the App's secure container.</p>
+    </div>
+
+    <!-- 8 -->
+    <div class="policy-section" id="no-tracking">
+      <h2><span class="num">8</span> No Analytics or Advertising</h2>
+      <p>Spenser contains:</p>
+      <ul>
+        <li>No analytics SDKs (no Firebase, Mixpanel, Amplitude, etc.)</li>
+        <li>No advertising frameworks or ad networks</li>
+        <li>No crash reporting services that transmit data externally</li>
+        <li>No third-party tracking of any kind</li>
+      </ul>
+      <p>We do not track how you use the App, which features you use, or how often you open it.</p>
+    </div>
+
+    <!-- 9 -->
+    <div class="policy-section" id="retention">
+      <h2><span class="num">9</span> Data Retention</h2>
+      <p>Because all data is stored locally on your device, you are in complete control of retention:</p>
+      <ul>
+        <li>Individual receipts, job codes, and reports can be deleted from within the App at any time.</li>
+        <li>Deleting the App removes all stored data from your device permanently.</li>
+        <li>We retain no copies of your data on any server, so there is nothing for us to delete on your behalf.</li>
+      </ul>
+    </div>
+
+    <!-- 10 -->
+    <div class="policy-section" id="children">
+      <h2><span class="num">10</span> Children's Privacy</h2>
+      <p>Spenser is designed for business and professional use and is not directed at children under the age of 13. We do not knowingly collect any personal information from children. If you believe a child under 13 has used the App in a way that raises privacy concerns, please contact us at the address below.</p>
+    </div>
+
+    <!-- 11 -->
+    <div class="policy-section" id="changes">
+      <h2><span class="num">11</span> Changes to This Policy</h2>
+      <p>If we make material changes to this Privacy Policy, we will update the "Last updated" date at the top of this page. We encourage you to review this policy periodically. Continued use of Spenser after changes are posted constitutes your acceptance of the revised policy.</p>
+    </div>
+
+    <!-- 12 -->
+    <div class="policy-section" id="contact">
+      <h2><span class="num">12</span> Contact</h2>
+      <p>If you have questions, concerns, or requests regarding this Privacy Policy or the App's data practices, please contact us:</p>
+      <p>
+        <strong>Andrew Larson</strong><br />
+        <a href="mailto:andrew77larson@gmail.com">andrew77larson@gmail.com</a>
+      </p>
+      <p>We will respond to privacy inquiries within a reasonable timeframe.</p>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>
+      &copy; 2026 Spenser &nbsp;·&nbsp;
+      <a href="support.html">Support</a> &nbsp;·&nbsp;
+      <a href="mailto:andrew77larson@gmail.com">andrew77larson@gmail.com</a>
+    </p>
+  </footer>
+
+</body>
+</html>

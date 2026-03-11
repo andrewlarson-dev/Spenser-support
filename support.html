@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spenser — Support</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --mint:      #2AD4A8;
+      --deep-mint: #1FAF8B;
+      --text:      #1C1C1E;
+      --secondary: #6C6C70;
+      --border:    #E5E5EA;
+      --bg:        #FFFFFF;
+      --bg-subtle: #F2F2F7;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+    }
+
+    body {
+      font-family: var(--font);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--mint);
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .nav-brand {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      min-width: 0;
+    }
+    .nav-brand img {
+      height: 32px;
+      width: auto;
+      flex-shrink: 0;
+    }
+    .nav-brand span {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--mint);
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      flex-shrink: 0;
+      gap: 20px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--secondary);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--mint); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(160deg, #e8faf5 0%, #ffffff 60%);
+      padding: 64px 24px 56px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero img {
+      height: 96px;
+      width: auto;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text);
+    }
+    .hero h1 span { color: var(--mint); }
+    .hero p {
+      margin-top: 12px;
+      font-size: 18px;
+      color: var(--secondary);
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ── CONTENT ── */
+    .content {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 56px 24px;
+    }
+
+    section { margin-bottom: 64px; }
+
+    h2 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 24px;
+      color: var(--text);
+    }
+    h2::after {
+      content: '';
+      display: block;
+      width: 36px;
+      height: 3px;
+      background: var(--mint);
+      border-radius: 2px;
+      margin-top: 8px;
+    }
+
+    /* ── FAQ ── */
+    .faq-list { display: flex; flex-direction: column; gap: 16px; }
+
+    details {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+    details[open] { box-shadow: 0 2px 12px rgba(42,212,168,0.12); border-color: var(--mint); }
+
+    summary {
+      padding: 18px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: '+';
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--mint);
+      flex-shrink: 0;
+      margin-left: 12px;
+      transition: transform 0.2s;
+    }
+    details[open] summary::after { transform: rotate(45deg); }
+
+    .faq-answer {
+      padding: 0 20px 18px;
+      font-size: 15px;
+      color: var(--secondary);
+      line-height: 1.7;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--mint);
+      color: #fff;
+      font-family: var(--font);
+      font-size: 16px;
+      font-weight: 600;
+      padding: 14px 32px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--deep-mint); }
+    .btn:active { transform: scale(0.98); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+    }
+    footer p { font-size: 13px; color: var(--secondary); }
+    footer a { color: var(--mint); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-brand" href="support.html">
+        <img src="logo.png" alt="Spenser logo" />
+        <span>Spenser</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="support.html" class="active">Support</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <img src="logo.png" alt="Spenser" />
+    <h1>Spenser <span>Support</span></h1>
+    <p>Expense reporting made simple. We're here to help.</p>
+  </div>
+
+  <div class="content">
+
+    <section>
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+
+        <details>
+          <summary>How do I set up AI categorization?</summary>
+          <div class="faq-answer">
+            Open the <strong>Settings</strong> tab in Spenser and enter your OpenRouter API key. You can get a free API key at <a href="https://openrouter.ai" style="color:var(--mint)">openrouter.ai</a>. Once entered, tap <em>Test Connection</em> to verify it's working. After that, AI suggestions will appear automatically when you capture a receipt.
+          </div>
+        </details>
+
+        <details>
+          <summary>My receipt didn't scan correctly — what do I do?</summary>
+          <div class="faq-answer">
+            No scan is perfect. After OCR and AI processing run, you'll land on a confirmation screen where every field is editable. Tap any field — vendor, amount, date, category — to correct it before saving. You can also add or remove individual line items from the same screen.
+          </div>
+        </details>
+
+        <details>
+          <summary>How do I generate and export a report?</summary>
+          <div class="faq-answer">
+            Go to the <strong>Reports</strong> tab and tap the <em>+</em> button. Choose the month and optionally filter by job code, then select the receipts you want included. Tap <strong>Generate</strong> — Spenser creates both a PDF and a CSV. From the report detail screen, tap the share icon to send either format to email, Files, or any other app.
+          </div>
+        </details>
+
+        <details>
+          <summary>Is my data stored in the cloud?</summary>
+          <div class="faq-answer">
+            No. All your receipts, job codes, and reports are stored locally on your device using Apple's SwiftData framework. The only time any data leaves your device is when the AI categorization feature sends receipt text to OpenRouter's API — and that's only if you've configured an API key. See our <a href="privacy.html" style="color:var(--mint)">Privacy Policy</a> for full details.
+          </div>
+        </details>
+
+        <details>
+          <summary>What are Job Codes and how do I use them?</summary>
+          <div class="faq-answer">
+            Job Codes let you tag receipts to specific clients or projects so they're automatically grouped when you generate a report. Create a job code in the <strong>Job Codes</strong> tab, then add <em>calendar keywords</em> — words that appear in your calendar event titles for that client. Spenser will match those keywords against your calendar and suggest the right job code automatically when you capture a receipt near a matching event.
+          </div>
+        </details>
+
+        <details>
+          <summary>Can I add receipts manually without taking a photo?</summary>
+          <div class="faq-answer">
+            Yes. In the <strong>Receipts</strong> tab, tap the <em>+</em> button to open a manual entry form. Enter the vendor, date, line items, and any notes by hand. This is useful for receipts you've lost, cash transactions, or any expense that doesn't have a physical receipt.
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <section>
+      <h2>Contact Support</h2>
+      <p style="color: var(--secondary); margin-bottom: 24px;">Have a question or found a bug? Send an email and I'll get back to you as soon as possible.</p>
+      <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+        <a class="btn" href="mailto:andrew77larson@gmail.com?subject=Spenser%20Support">Email Developer</a>
+        <span style="font-size: 14px; color: var(--secondary);">andrew77larson@gmail.com</span>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>
+      &copy; 2026 Spenser &nbsp;·&nbsp;
+      <a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
+      <a href="mailto:andrew77larson@gmail.com">andrew77larson@gmail.com</a>
+    </p>
+  </footer>
+
+</body>
+</html>
